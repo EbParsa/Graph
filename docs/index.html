@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>City Route Finder</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/graph.js" defer></script>
+  <script src="assets/search.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>City Route Finder</h1>
+    <p>Pick a start, then a destination. Arrows show one-way roads; numbers are minutes.</p>
+    <div class="controls">
+      <div class="selection"><span id="start">Start: —</span> <span id="destination">Destination: —</span></div>
+      <button id="clear" type="button">Clear route</button>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 960 600" role="group" aria-label="Map of 20 places">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#667085"/>
+          </marker>
+          <marker id="route-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#08745e"/>
+          </marker>
+        </defs>
+        <g id="roads" aria-hidden="true"></g>
+        <g id="weights" aria-hidden="true"></g>
+        <g id="places"></g>
+      </svg>
+    </div>
+    <p id="result" role="status">Choose a starting place.</p>
+  </main>
+</body>
+</html>

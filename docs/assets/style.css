@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7fb; color: #172436; font: 1rem/1.5 system-ui, sans-serif; }
+main { max-width: 1000px; margin: auto; padding: 24px 16px; }
+h1 { margin: 0; font-size: 1.75rem; }
+p { margin: 8px 0; }
+.controls, .selection { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.controls { justify-content: space-between; margin: 16px 0 8px; }
+.selection, #result { font-weight: 600; }
+#start { color: #174eba; }
+#destination { color: #922b64; }
+button { font: inherit; color: inherit; background: white; border: 1px solid #8390a0; border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.map { overflow: auto; border: 1px solid #d5dce5; border-radius: 8px; background: white; }
+svg { display: block; width: 100%; min-width: 680px; }
+svg text { text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.road { stroke: #667085; stroke-width: 2; marker-end: url(#arrow); }
+.road.route { stroke: #08745e; stroke-width: 5; marker-end: url(#route-arrow); }
+.weight rect { fill: white; stroke: #d5dce5; }
+.weight text { fill: #344054; font-size: 15px; font-weight: 600; }
+.weight.route rect { fill: #e0f5ec; stroke: #08745e; }
+.place { cursor: pointer; }
+.place circle { fill: #f6f8fc; stroke: #667085; stroke-width: 2; }
+.place:hover circle, .place:focus-visible circle { stroke-width: 4; }
+.place.start circle { fill: #dce8ff; stroke: #174eba; stroke-width: 4; }
+.place.destination circle { fill: #fbe2ef; stroke: #922b64; stroke-width: 4; }
+.place.start.destination circle { fill: #dce8ff; }
+.place .id { fill: #172436; font-size: 21px; font-weight: 700; }
+.place .name { fill: #344054; font-size: 15px; paint-order: stroke; stroke: white; stroke-width: 4; }
