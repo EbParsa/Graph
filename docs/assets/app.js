@@ -13,6 +13,9 @@ const result = document.querySelector('#result');
 const radius = 23;
 const mapWidth = 960;
 const rightEdgeThreshold = mapWidth - 130;
+const labelOffsets = new Map([
+  ['S', { x: 0, y: radius + 15, anchor: 'middle' }],
+]);
 let start = null;
 let destination = null;
 
@@ -49,8 +52,11 @@ for (const road of graph.edges) {
 
 for (const { id, name, x, y } of graph.nodes) {
   const alignLeft = x >= rightEdgeThreshold;
-  const labelX = alignLeft ? -(radius + 8) : radius + 8;
-  const anchor = alignLeft ? 'end' : 'start';
+  const labelPosition = labelOffsets.get(id) ?? {
+    x: alignLeft ? -(radius + 8) : radius + 8,
+    y: -22,
+    anchor: alignLeft ? 'end' : 'start',
+  };
   const place = svgElement('g', {
     class: 'place',
     transform: `translate(${x}, ${y})`,
@@ -62,7 +68,12 @@ for (const { id, name, x, y } of graph.nodes) {
   place.append(svgElement('circle', { class: 'focus-ring', r: radius + 5 }));
   place.append(svgElement('circle', { class: 'node', r: radius }));
   place.append(svgElement('text', { class: 'id' }, id));
-  place.append(svgElement('text', { class: 'name', x: labelX, y: -22, style: `text-anchor: ${anchor}` }, name));
+  place.append(svgElement('text', {
+    class: 'name',
+    x: labelPosition.x,
+    y: labelPosition.y,
+    style: `text-anchor: ${labelPosition.anchor}`,
+  }, name));
   place.addEventListener('click', () => selectPlace(id));
   place.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
