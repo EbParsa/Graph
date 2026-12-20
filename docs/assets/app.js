@@ -7,8 +7,12 @@ const weightsLayer = document.querySelector('#weights');
 const placesLayer = document.querySelector('#places');
 const startLabel = document.querySelector('#start');
 const destinationLabel = document.querySelector('#destination');
+const swapButton = document.querySelector('#swap');
+const clearButton = document.querySelector('#clear');
 const result = document.querySelector('#result');
 const radius = 23;
+const mapWidth = 960;
+const rightEdgeThreshold = mapWidth - 130;
 let start = null;
 let destination = null;
 
@@ -29,8 +33,8 @@ for (const road of graph.edges) {
     class: 'road',
     x1: from.x + dx * (radius + 2),
     y1: from.y + dy * (radius + 2),
-    x2: to.x - dx * (radius + 9),
-    y2: to.y - dy * (radius + 9),
+    x2: to.x - dx * (radius + 10),
+    y2: to.y - dy * (radius + 10),
   });
   const weight = svgElement('g', {
     class: 'weight',
@@ -44,14 +48,21 @@ for (const road of graph.edges) {
 }
 
 for (const { id, name, x, y } of graph.nodes) {
+  const alignLeft = x >= rightEdgeThreshold;
+  const labelX = alignLeft ? -(radius + 8) : radius + 8;
+  const anchor = alignLeft ? 'end' : 'start';
   const place = svgElement('g', {
-    class: 'place', transform: `translate(${x}, ${y})`,
-    role: 'button', tabindex: 0, 'aria-label': `${id}: ${name}`,
+    class: 'place',
+    transform: `translate(${x}, ${y})`,
+    role: 'button',
+    tabindex: 0,
+    'aria-label': `${id}: ${name}`,
   });
   place.append(svgElement('title', {}, name));
-  place.append(svgElement('circle', { r: radius }));
+  place.append(svgElement('circle', { class: 'focus-ring', r: radius + 5 }));
+  place.append(svgElement('circle', { class: 'node', r: radius }));
   place.append(svgElement('text', { class: 'id' }, id));
-  place.append(svgElement('text', { class: 'name', x: radius + 8, y: -19, style: 'text-anchor: start' }, name));
+  place.append(svgElement('text', { class: 'name', x: labelX, y: -22, style: `text-anchor: ${anchor}` }, name));
   place.addEventListener('click', () => selectPlace(id));
   place.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -75,6 +86,9 @@ function selectPlace(id) {
 function renderSelection() {
   startLabel.textContent = `Start: ${start === null ? '—' : `${start} · ${places.get(start).name}`}`;
   destinationLabel.textContent = `Destination: ${destination === null ? '—' : `${destination} · ${places.get(destination).name}`}`;
+  swapButton.disabled = start === null || destination === null;
+  clearButton.disabled = start === null && destination === null;
+
   for (const [id, place] of placeGraphics) {
     place.classList.toggle('start', id === start);
     place.classList.toggle('destination', id === destination);
@@ -92,8 +106,16 @@ function renderSelection() {
   else result.textContent = `${route.stops.join(' → ')} · ${route.minutes} minutes`;
 }
 
-document.querySelector('#clear').addEventListener('click', () => {
+swapButton.addEventListener('click', () => {
+  if (start === null || destination === null) return;
+  [start, destination] = [destination, start];
+  renderSelection();
+});
+
+clearButton.addEventListener('click', () => {
   start = null;
   destination = null;
   renderSelection();
 });
+
+renderSelection();

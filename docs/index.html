@@ -11,19 +11,28 @@
 </head>
 <body>
   <main>
-    <h1>City Route Finder</h1>
-    <p>Pick a start, then a destination. Arrows show one-way roads; numbers are minutes.</p>
+    <header>
+      <h1>City Route Finder</h1>
+      <p class="subtitle">Pick a start, then a destination. Arrows show one-way roads; numbers are minutes.</p>
+    </header>
     <div class="controls">
-      <div class="selection"><span id="start">Start: —</span> <span id="destination">Destination: —</span></div>
-      <button id="clear" type="button">Clear route</button>
+      <div class="selection" aria-live="polite">
+        <span id="start">Start: —</span>
+        <span id="destination">Destination: —</span>
+      </div>
+      <div class="actions">
+        <button id="swap" type="button" disabled>Swap</button>
+        <button id="clear" type="button">Clear route</button>
+      </div>
     </div>
+    <p class="map-hint">Swipe horizontally to explore the full map.</p>
     <div class="map">
       <svg viewBox="0 0 960 600" role="group" aria-label="Map of 20 places">
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
             <path d="M0 0 L10 5 L0 10 Z" fill="#667085"/>
           </marker>
-          <marker id="route-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto">
+          <marker id="route-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
             <path d="M0 0 L10 5 L0 10 Z" fill="#08745e"/>
           </marker>
         </defs>
